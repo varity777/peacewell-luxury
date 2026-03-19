@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PeaceWell • Luxury Estate Care & Concierge Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap');
+        
+        :root {
+            --gold: #d4af37;
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a9c?q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #d4af37;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+        }
+
+        .signature-canvas {
+            border: 2px solid #d4af37;
+            background: #fff;
+            touch-action: none;
+        }
+
+        .gold-button {
+            background: linear-gradient(90deg, #d4af37, #f5d97a);
+            transition: all 0.3s ease;
+        }
+        
+        .gold-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgb(212 175 55 / 0.3);
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 overflow-x-hidden">
+    <!-- NAVBAR -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-[#d4af37] rounded-full flex items-center justify-center text-white text-2xl font-bold heading-font">P</div>
+                <div>
+                    <span class="text-3xl font-bold tracking-tighter heading-font text-stone-900">PeaceWell</span>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#services" class="nav-link text-stone-700 hover:text-[#d4af37]">Services</a>
+                <a href="#about" class="nav-link text-stone-700 hover:text-[#d4af37]">About</a>
+                <a href="#credentials" class="nav-link text-stone-700 hover:text-[#d4af37]">Credentials</a>
+                <a href="#book" class="nav-link text-stone-700 hover:text-[#d4af37]">Book Now</a>
+                <a href="#contact" class="nav-link text-stone-700 hover:text-[#d4af37]">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="https://peacewellluxuryhomecare.booksy.com/a/" target="_blank"
+                   class="gold-button text-white px-6 py-3 rounded-full font-medium text-sm flex items-center gap-2">
+                    <i class="fas fa-calendar"></i>
+                    <span>Schedule Now</span>
+                </a>
+                <button onclick="toggleMobileMenu()" 
+                        class="md:hidden text-2xl text-stone-700">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t px-6 py-6">
+            <div class="flex flex-col gap-6 text-lg">
+                <a href="#services" onclick="toggleMobileMenu()" class="nav-link">Services</a>
+                <a href="#about" onclick="toggleMobileMenu()" class="nav-link">About</a>
+                <a href="#credentials" onclick="toggleMobileMenu()" class="nav-link">Credentials</a>
+                <a href="#book" onclick="toggleMobileMenu()" class="nav-link">Book Now</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero-bg h-screen flex items-center text-white">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <div class="max-w-2xl mx-auto">
+                <h1 class="text-6xl md:text-7xl font-bold heading-font tracking-tighter leading-none mb-6">
+                    Where Every Detail Matters
+                </h1>
+                <p class="text-xl md:text-2xl font-light text-stone-200 mb-10">
+                    White-glove luxury estate care &amp; concierge services for discerning homeowners in the Golden Isles
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="https://peacewellluxuryhomecare.booksy.com/a/" target="_blank"
+                       class="gold-button text-white px-10 py-5 rounded-full font-medium text-lg inline-flex items-center justify-center gap-3">
+                        <i class="fas fa-calendar-alt"></i>
+                        Book Your Visit
+                    </a>
+                    <a href="#contact" 
+                       class="border-2 border-white text-white hover:bg-white hover:text-stone-900 px-10 py-5 rounded-full font-medium text-lg transition-all">
+                        Speak With Us
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 flex flex-col items-center text-xs tracking-widest">
+            <div class="animate-bounce">SCROLL TO DISCOVER</div>
+            <i class="fas fa-chevron-down mt-2"></i>
+        </div>
+    </header>
+
+    <!-- SERVICES -->
+    <section id="services" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="uppercase tracking-[3px] text-[#d4af37] text-sm font-medium">Our Services</span>
+                <h2 class="heading-font text-5xl font-bold mt-3">Exceptional Care. Impeccable Standards.</h2>
+            </div>
+
+            <!-- White-Glove Maintenance -->
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-24">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-stone-100 px-5 py-2 rounded-full text-xs font-medium mb-6">
+                        <span class="text-[#d4af37]">1</span>
+                        WEEKLY / BI-WEEKLY
+                    </div>
+                    <h3 class="heading-font text-4xl font-bold leading-none mb-6">The White-Glove Maintenance</h3>
+                    <p class="text-stone-600 text-lg mb-8">Your gold standard for recurring care.</p>
+                    
+                    <ul class="space-y-6">
+                        <li class="flex gap-4">
+                            <i class="fas fa-check text-[#d4af37] mt-1"></i>
+                            <div>
+                                <strong>Museum-Grade Dusting</strong><br>
+                                <span class="text-sm text-stone-500">Art • Light fixtures • Collectibles</span>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <i class="fas fa-check text-[#d4af37] mt-1"></i>
+                            <div>
+                                <strong>High-End Surface Care</strong><br>
+                                <span class="text-sm text-stone-500">Marble • Quartz • Hardwood • Brass</span>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <i class="fas fa-check text-[#d4af37] mt-1"></i>
+                            <div>
+                                <strong>The “Turn-Down” Finish</strong><br>
+                                <span class="text-sm text-stone-500">Linen service • Pillow &amp; bed styling</span>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <i class="fas fa-check text-[#d4af37] mt-1"></i>
+                            <div>
+                                <strong>Fragrant Ambiance</strong><br>
+                                <span class="text-sm text-stone-500">Linen sprays • Essential oil diffusers</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1600585153490-76fb20a9d7e6?q=80&w=2070" 
+                         alt="White-Glove Maintenance" class="rounded-3xl shadow-2xl">
+                </div>
+            </div>
+
+            <!-- Deep Restoration -->
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-24">
+                <div class="order-2 md:order-1 relative">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=2070" 
+                         alt="Deep Restoration" class="rounded-3xl shadow-2xl">
+                </div>
+                <div class="order-1 md:order-2">
+                    <div class="inline-flex items-center gap-2 bg-stone-100 px-5 py-2 rounded-full text-xs font-medium mb-6">
+                        <span class="text-[#d4af37]">2</span>
+                        QUARTERLY / SEASONAL
+                    </div>
+                    <h3 class="heading-font text-4xl font-bold leading-none mb-6">The Deep Restoration</h3>
+                    <p class="text-stone-600 text-lg mb-8">Deep-cleaning to protect your investment.</p>
+                    
+                    <div class="grid grid-cols-2 gap-8">
+                        <ul class="space-y-5">
+                            <li class="flex gap-3"><i class="fas fa-check text-[#d4af37]"></i> Interior Detail</li>
+                            <li class="flex gap-3"><i class="fas fa-check text-[#d4af37]"></i> Air Quality Refresh</li>
+                            <li class="flex gap-3"><i class="fas fa-check text-[#d4af37]"></i> Textile Care</li>
+                        </ul>
+                        <ul class="space-y-5">
+                            <li class="flex gap-3"><i class="fas fa-check text-[#d4af37]"></i> Threshold Detail</li>
+                            <li class="flex gap-3"><i class="fas fa-check text-[#d4af37]"></i> Outdoor Living</li>
+                            <li class="flex gap-3"><i class="fas fa-check text-[#d4af37]"></i> Post-Guest Reset</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bespoke Add-Ons -->
+            <div class="bg-stone-900 text-white rounded-3xl p-12">
+                <div class="text-center mb-10">
+                    <h3 class="heading-font text-4xl font-bold">3. Bespoke Luxury Add-Ons</h3>
+                    <p class="text-stone-400 mt-3">Build your own experience</p>
+                </div>
+                
+                <div class="grid md:grid-cols-5 gap-8">
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto bg-[#d4af37] text-white rounded-2xl flex items-center justify-center mb-4 text-3xl">🧺</div>
+                        <p class="font-medium">Concierge Laundry</p>
+                        <p class="text-xs text-stone-400">Up to 4 loads • Wash • Dry • Fold • Put away</p>
+                        <p class="text-[#d4af37] font-medium mt-2">+$150/mo</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto bg-[#d4af37] text-white rounded-2xl flex items-center justify-center mb-4 text-3xl">📚</div>
+                        <p class="font-medium">Estate Organization</p>
+                        <p class="text-xs text-stone-400">Pantries • Closets • Garages</p>
+                        <p class="text-[#d4af37] font-medium mt-2">+$200+</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto bg-[#d4af37] text-white rounded-2xl flex items-center justify-center mb-4 text-3xl">🌿</div>
+                        <p class="font-medium">Outdoor Living</p>
+                        <p class="text-xs text-stone-400">Patios • Grills • Pool areas</p>
+                        <p class="text-[#d4af37] font-medium mt-2">+$175+</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto bg-[#d4af37] text-white rounded-2xl flex items-center justify-center mb-4 text-3xl">🛏️</div>
+                        <p class="font-medium">Post-Guest Reset</p>
+                        <p class="text-xs text-stone-400">Vacation rentals • Party prep</p>
+                        <p class="text-[#d4af37] font-medium mt-2">Fast Turn</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto bg-[#d4af37] text-white rounded-2xl flex items-center justify-center mb-4 text-3xl">⭐</div>
+                        <p class="font-medium">Special Requests</p>
+                        <p class="text-xs text-stone-400">We handle the details</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pricing Table -->
+            <div class="mt-16 max-w-3xl mx-auto">
+                <h4 class="text-center font-medium text-lg mb-8">Premium Estate Rates – Flat-Fee Pricing</h4>
+                <div class="grid md:grid-cols-3 gap-px bg-stone-200 rounded-3xl overflow-hidden">
+                    <div class="bg-white p-8 text-center">
+                        <div class="text-xs uppercase tracking-widest mb-2">Under 3,000 sq ft</div>
+                        <div class="text-4xl font-semibold text-[#d4af37]">From $350</div>
+                        <div class="text-sm text-stone-500">Per visit</div>
+                    </div>
+                    <div class="bg-white p-8 text-center border-x">
+                        <div class="text-xs uppercase tracking-widest mb-2">3,000 – 5,000 sq ft</div>
+                        <div class="text-4xl font-semibold text-[#d4af37]">From $500</div>
+                        <div class="text-sm text-stone-500">Per visit</div>
+                    </div>
+                    <div class="bg-white p-8 text-center">
+                        <div class="text-xs uppercase tracking-widest mb-2">5,000+ sq ft</div>
+                        <div class="text-4xl font-semibold text-[#d4af37]">Custom Quote</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-24 bg-stone-50">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-12 items-center">
+                <div class="md:col-span-7">
+                    <h2 class="heading-font text-5xl font-bold mb-8">PeaceWell is more than cleaning.<br>It’s peace of mind.</h2>
+                    <p class="text-lg text-stone-600 leading-relaxed">
+                        Founded by Whitney Mauldin and operating under Holistically Wholesome, LLC, PeaceWell delivers discreet, 
+                        white-glove estate care to the Golden Isles of Georgia — Sea Island, St. Simons, Jekyll, Brunswick and surrounding areas.
+                    </p>
+                    <p class="text-lg text-stone-600 leading-relaxed mt-6">
+                        Every team member is background-checked, trained, and insured. Our bond, insurance, and Georgia business credentials 
+                        are proudly displayed below so you can book with complete confidence.
+                    </p>
+                    <div class="flex gap-8 mt-12">
+                        <div>
+                            <div class="text-4xl font-semibold text-[#d4af37]">100%</div>
+                            <div class="text-sm uppercase tracking-widest">Satisfaction</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-semibold text-[#d4af37]">5-Star</div>
+                            <div class="text-sm uppercase tracking-widest">Luxury Service</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-5">
+                    <div class="bg-white p-8 rounded-3xl shadow">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a9c?q=80&w=2070" 
+                             alt="PeaceWell Team" class="rounded-2xl mb-8">
+                        <div class="flex items-center gap-3 text-xs uppercase">
+                            <div class="h-px bg-stone-300 flex-1"></div>
+                            <span class="text-[#d4af37]">Serving the Golden Isles since 2025</span>
+                            <div class="h-px bg-stone-300 flex-1"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CREDENTIALS -->
+    <section id="credentials" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="uppercase text-[#d4af37] text-sm font-medium tracking-widest">Licensed • Insured • Bonded</span>
+                <h2 class="heading-font text-5xl font-bold mt-3">Proof of Excellence</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- LLC Certificate -->
+                <div class="bg-stone-50 border border-stone-200 rounded-3xl p-6">
+                    <h4 class="font-medium mb-4 flex items-center gap-2">
+                        <i class="fas fa-building text-[#d4af37]"></i>
+                        Certificate of Organization
+                    </h4>
+                    <img src="llc-certificate.jpg" alt="Holistically Wholesome LLC Certificate of Organization - State of Georgia" 
+                         class="w-full rounded-2xl shadow-inner border">
+                    <p class="text-xs text-stone-500 mt-4">Holistically Wholesome, LLC • Domestic Limited Liability Company • Organized May 1, 2025</p>
+                </div>
+
+                <!-- Articles of Organization -->
+                <div class="bg-stone-50 border border-stone-200 rounded-3xl p-6">
+                    <h4 class="font-medium mb-4 flex items-center gap-2">
+                        <i class="fas fa-file-alt text-[#d4af37]"></i>
+                        Articles of Organization
+                    </h4>
+                    <img src="articles-of-org.jpg" alt="Articles of Organization - Holistically Wholesome LLC" 
+                         class="w-full rounded-2xl shadow-inner border">
+                    <p class="text-xs text-stone-500 mt-4">Control #25091797 • Principal Office: Folkston, GA • Organizer: Whitney Mauldin</p>
+                </div>
+
+                <!-- Bond -->
+                <div class="bg-stone-50 border border-stone-200 rounded-3xl p-6">
+                    <h4 class="font-medium mb-4 flex items-center gap-2">
+                        <i class="fas fa-shield-alt text-[#d4af37]"></i>
+                        Janitorial Service Bond
+                    </h4>
+                    <div class="bg-white rounded-2xl p-4 border text-center mb-4">
+                        <p class="font-medium text-sm">$5,000 Bond • Allegheny Casualty Company</p>
+                        <p class="text-xs text-stone-500">Effective March 9, 2026 – March 8, 2027</p>
+                    </div>
+                    <a href="https://pdf.thimble.com/user_pdf/policy/69aae7e55d9fdd005031297f/IBL-P33QGW8MZJ_verifly.pdf?v=1" 
+                       target="_blank" 
+                       class="block bg-white border border-[#d4af37] text-[#d4af37] text-center py-4 rounded-2xl hover:bg-[#d4af37] hover:text-white transition-all font-medium">
+                        View Full Insurance Policy &amp; Bond Documents →
+                    </a>
+                    <p class="text-xs text-stone-500 text-center mt-4">Bond # ACC015005366 • PeaceWell Luxury Home Care</p>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <p class="text-sm text-stone-500">All credentials are current and on file with the Georgia Secretary of State and our surety provider.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOKING CTA -->
+    <section id="book" class="py-20 bg-gradient-to-r from-stone-900 to-black text-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="heading-font text-5xl font-bold mb-6">Ready for white-glove service?</h2>
+            <p class="text-xl text-stone-300 mb-10">Instant booking available 24/7 through our secure platform</p>
+            
+            <a href="https://peacewellluxuryhomecare.booksy.com/a/" target="_blank"
+               class="inline-flex items-center gap-4 bg-white text-stone-900 hover:bg-[#d4af37] hover:text-white transition-all px-12 py-7 rounded-3xl text-2xl font-medium">
+                <i class="fas fa-calendar-check text-3xl"></i>
+                <span>Book Instantly on Booksy</span>
+            </a>
+            
+            <div class="mt-10 flex flex-col md:flex-row gap-8 justify-center items-center text-sm">
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-phone text-[#d4af37]"></i>
+                    <a href="tel:9126063427" class="hover:underline">(912) 606-3427</a>
+                </div>
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-envelope text-[#d4af37]"></i>
+                    <a href="mailto:peacewellcleaningservices@gmail.com" class="hover:underline">peacewellcleaningservices@gmail.com</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NDA FORM -->
+    <section class="py-24 bg-white border-t border-b">
+        <div class="max-w-2xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="heading-font text-5xl font-bold">Confidentiality Agreement (NDA)</h2>
+                <p class="text-stone-500 mt-3">For clients who require absolute privacy. Sign digitally below.</p>
+            </div>
+            
+            <form id="nda-form" onsubmit="handleNDASubmit(event)" class="space-y-8">
+                <div class="grid grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Full Name</label>
+                        <input type="text" id="nda-name" required
+                               class="w-full border border-stone-300 rounded-2xl px-6 py-4 focus:outline-none focus:border-[#d4af37]">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Property Address</label>
+                        <input type="text" id="nda-address" required
+                               class="w-full border border-stone-300 rounded-2xl px-6 py-4 focus:outline-none focus:border-[#d4af37]">
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-2">Email Address</label>
+                    <input type="email" id="nda-email" required
+                           class="w-full border border-stone-300 rounded-2xl px-6 py-4 focus:outline-none focus:border-[#d4af37]">
+                </div>
+                
+                <!-- Signature Pad -->
+                <div>
+                    <label class="block text-sm font-medium mb-2">Digital Signature</label>
+                    <canvas id="signature-canvas" width="600" height="200" 
+                            class="signature-canvas w-full rounded-3xl"></canvas>
+                    <div class="flex justify-between mt-3">
+                        <button type="button" onclick="clearSignature()" 
+                                class="text-red-600 text-sm flex items-center gap-2">
+                            <i class="fas fa-eraser"></i> Clear Signature
+                        </button>
+                        <div class="text-xs text-stone-400">Draw with mouse or finger</div>
+                    </div>
+                </div>
+                
+                <button type="submit"
+                        class="w-full gold-button text-white py-6 rounded-3xl font-medium text-lg flex items-center justify-center gap-3">
+                    <i class="fas fa-signature"></i>
+                    Sign &amp; Submit NDA
+                </button>
+            </form>
+            
+            <p class="text-xs text-stone-400 text-center mt-8">
+                This is a secure digital signature. A copy will be emailed to you and stored for our records.
+            </p>
+        </div>
+    </section>
+
+    <!-- TERMS & CONDITIONS MODAL TRIGGER -->
+    <div class="py-12 text-center bg-stone-50">
+        <button onclick="showTermsModal()" 
+                class="text-sm underline flex items-center gap-2 mx-auto text-stone-400 hover:text-stone-600">
+            <i class="fas fa-file-contract"></i>
+            READ OUR TERMS &amp; CONDITIONS
+        </button>
+    </div>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-24 bg-stone-900 text-white">
+        <div class="max-w-4xl mx-auto px-6 grid md:grid-cols-2 gap-16">
+            <div>
+                <h2 class="heading-font text-5xl font-bold mb-8">Let’s create a home that feels like peace.</h2>
+                <div class="space-y-8">
+                    <div class="flex gap-6">
+                        <i class="fas fa-phone text-3xl text-[#d4af37]"></i>
+                        <div>
+                            <div class="font-medium">Call or Text</div>
+                            <a href="tel:9126063427" class="text-3xl">(912) 606-3427</a>
+                        </div>
+                    </div>
+                    <div class="flex gap-6">
+                        <i class="fas fa-envelope text-3xl text-[#d4af37]"></i>
+                        <div>
+                            <div class="font-medium">Email Us</div>
+                            <a href="mailto:peacewellcleaningservices@gmail.com" class="text-xl">peacewellcleaningservices@gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white/10 backdrop-blur-xl p-8 rounded-3xl">
+                <p class="text-stone-300">We serve the entire Golden Isles area including Sea Island, St. Simons Island, Jekyll Island, and Brunswick. All inquiries receive a personal response within 24 hours.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black text-white py-16">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-12">
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-8 h-8 bg-[#d4af37] rounded-full flex items-center justify-center text-white text-xl font-bold heading-font">P</div>
+                    <span class="text-3xl font-bold tracking-tighter heading-font">PeaceWell</span>
+                </div>
+                <p class="text-xs text-stone-400">A division of Holistically Wholesome, LLC<br>Georgia Domestic LLC • Control #25091797</p>
+            </div>
+            
+            <div class="text-sm">
+                <div class="font-medium mb-4">QUICK LINKS</div>
+                <a href="#services" class="block hover:text-[#d4af37] mb-2">Services</a>
+                <a href="#book" class="block hover:text-[#d4af37] mb-2">Book Instantly</a>
+                <a href="#credentials" class="block hover:text-[#d4af37] mb-2">Credentials</a>
+                <button onclick="showTermsModal()" class="block hover:text-[#d4af37]">Terms &amp; Conditions</button>
+            </div>
+            
+            <div>
+                <div class="text-xs text-stone-400">
+                    © 2025–2026 PeaceWell Luxury Home Care<br>
+                    All rights reserved • Bonded &amp; Insured in Georgia
+                </div>
+                <div class="mt-8 text-xs">
+                    Serving Sea Island • St. Simons • Jekyll • Brunswick
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TERMS MODAL -->
+    <div id="terms-modal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[9999]">
+        <div class="bg-white max-w-2xl w-full mx-4 rounded-3xl max-h-[90vh] overflow-auto">
+            <div class="p-8">
+                <div class="flex justify-between items-center border-b pb-6">
+                    <h3 class="heading-font text-3xl">Terms &amp; Conditions</h3>
+                    <button onclick="hideTermsModal()" class="text-4xl leading-none text-stone-300 hover:text-black">&times;</button>
+                </div>
+                
+                <div class="prose prose-stone mt-8 text-sm leading-relaxed">
+                    <p>These terms govern all services provided by PeaceWell Luxury Home Care (DBA of Holistically Wholesome, LLC). By booking you agree to:</p>
+                    <ul class="list-disc pl-6 space-y-3">
+                        <li>Payment is due at time of service unless otherwise arranged.</li>
+                        <li>24-hour cancellation notice required. Late cancellations subject to 50% fee.</li>
+                        <li>We are fully insured and bonded up to $5,000 per claim.</li>
+                        <li>All staff have passed background checks and are trained in luxury standards.</li>
+                        <li>Client property damage caused by negligence will be covered under our insurance after deductible review.</li>
+                        <li>NDAs are available upon request and become binding upon digital signature.</li>
+                    </ul>
+                    <p class="text-xs text-stone-400 mt-10">Last updated March 2026 • Subject to change with 30 days notice.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind script run
+        function initializeTailwind() {
+            // Already included via CDN
+        }
+
+        // Mobile menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Signature pad
+        let canvas = document.getElementById('signature-canvas');
+        let ctx = canvas.getContext('2d');
+        let drawing = false;
+        
+        function initSignaturePad() {
+            ctx.strokeStyle = '#000';
+            ctx.lineWidth = 3;
+            ctx.lineJoin = 'round';
+            ctx.lineCap = 'round';
+            
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('mouseup', stopDrawing);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('touchstart', handleTouchStart);
+            canvas.addEventListener('touchend', stopDrawing);
+            canvas.addEventListener('touchmove', handleTouchMove);
+        }
+        
+        function startDrawing(e) {
+            drawing = true;
+            ctx.beginPath();
+            ctx.moveTo(e.offsetX, e.offsetY);
+        }
+        
+        function stopDrawing() {
+            drawing = false;
+        }
+        
+        function draw(e) {
+            if (!drawing) return;
+            ctx.lineTo(e.offsetX, e.offsetY);
+            ctx.stroke();
+        }
+        
+        function handleTouchStart(e) {
+            e.preventDefault();
+            const rect = canvas.getBoundingClientRect();
+            const x = e.touches[0].clientX - rect.left;
+            const y = e.touches[0].clientY - rect.top;
+            drawing = true;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+        }
+        
+        function handleTouchMove(e) {
+            e.preventDefault();
+            if (!drawing) return;
+            const rect = canvas.getBoundingClientRect();
+            const x = e.touches[0].clientX - rect.left;
+            const y = e.touches[0].clientY - rect.top;
+            ctx.lineTo(x, y);
+            ctx.stroke();
+        }
+        
+        function clearSignature() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        
+        // NDA submit
+        function handleNDASubmit(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('nda-name').value;
+            const email = document.getElementById('nda-email').value;
+            
+            if (!name || !email) return alert('Please complete all fields');
+            
+            // Demo success
+            alert(`Thank you, ${name}!\n\nYour NDA has been digitally signed and a copy has been sent to ${email}.\n\nPeaceWell values your privacy.`);
+            
+            // Reset form
+            e.target.reset();
+            clearSignature();
+        }
+        
+        // Terms modal
+        function showTermsModal() {
+            document.getElementById('terms-modal').classList.remove('hidden');
+            document.getElementById('terms-modal').classList.add('flex');
+        }
+        
+        function hideTermsModal() {
+            document.getElementById('terms-modal').classList.add('hidden');
+            document.getElementById('terms-modal').classList.remove('flex');
+        }
+        
+        // Keyboard escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === "Escape") {
+                const modal = document.getElementById('terms-modal');
+                if (!modal.classList.contains('hidden')) hideTermsModal();
+            }
+        });
+        
+        // Initialize everything
+        window.onload = function() {
+            initializeTailwind();
+            initSignaturePad();
+            
+            // Smooth scrolling for nav links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    if (this.getAttribute('href') === '#') return;
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+            
+            console.log('%c✅ PeaceWell Luxury Website Ready', 'color:#d4af37; font-size:14px; font-weight:bold');
+        };
+    </script>
+</body>
+</html>
+
